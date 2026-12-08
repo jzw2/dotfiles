@@ -21,6 +21,21 @@ vim.opt.softtabstop = -1
 
 vim.opt.completeopt = { "menu", "menuone", "popup", "noselect" }
 
+vim.opt.updatetime = 250
+
+vim.diagnostic.config({
+  float = {
+    border = "rounded",
+    source = "if_many",
+  },
+})
+
+vim.api.nvim_create_autocmd("CursorHold", {
+  callback = function()
+    vim.diagnostic.open_float(nil, { focus = false })
+  end,
+})
+
 
 
 local nvim_lsp = vim.lsp

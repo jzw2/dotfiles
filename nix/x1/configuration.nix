@@ -186,66 +186,20 @@
 
   environment.systemPackages =
     let
-      software = ((import ../software.nix) pkgs);
+      software = import ../software.nix pkgs;
     in
-    with pkgs;
-    let
-      extras = [
-        pyright # python lsp
-        (python3.withPackages (ps: [ ps.pynvim ]))
-        (agda.withPackages [
-          agdaPackages.standard-library
-        ])
-        affine # note taking
-        github-copilot-cli
-        displaylink # needed to dispaly monitor over usb
-        # beeper
-
-        whitesur-cursors
-        whitesur-icon-theme
-        whitesur-gtk-theme
-
-        (mpv.override { scripts = [ mpvScripts.youtube-upnext ]; })
-        zoxide # cd relacement
-        swi-prolog
-        # sd # sed replacement, is not maintaind any more mu # mail thing
-        # lilypond-unstable
-        imagemagick
-        zstd # don't know what this is
-        microsoft-edge
-        stack # haskell whatever
-        tinymist # typst lsp typst
-        typst
-
-        obsidian
-        # zotero # temporaritly disabled because a firefox dependency
-        # tor-browser # I don't tihink I need this
-
-        gnomeExtensions.dock-from-dash
-        gnomeExtensions.blur-my-shell
-        gnomeExtensions.just-perfection
-        gnomeExtensions.logo-menu
-        gnomeExtensions.top-bar-organizer
-        gnome-pomodoro
-        clang-tools
-        yazi # file manager
-
-        harper # spellcheck nixfmt-rfc-style # formatter devenv # dev enviormnets
-
-        nixd # nixd
-        lua-language-server
-        nixfmt
-
-        vscode
-      ];
-    in
-    (builtins.concatLists [
+    builtins.concatLists [
       software.essential
       software.latex
       software.work
       software.cmdExtras
-      extras
-    ]);
+      software.x1.development
+      software.x1.languages
+      software.x1.applications
+      software.x1.media
+      software.x1.desktop
+      software.x1.utilities
+    ];
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;

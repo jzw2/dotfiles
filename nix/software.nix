@@ -176,4 +176,59 @@ pkgs: with pkgs; {
 
   ];
 
+  x1 = {
+    development = [
+      pyright
+      clang-tools
+      lua-language-server
+      nixd
+      nixfmt
+      (python3.withPackages (ps: [ ps.pynvim ]))
+    ];
+
+    languages = [
+      (agda.withPackages [
+        agdaPackages.standard-library
+      ])
+      stack
+      swi-prolog
+      tinymist
+      typst
+    ];
+
+    applications = [
+      affine
+      microsoft-edge
+      obsidian
+      vscode
+    ];
+
+    media = [
+      imagemagick
+      (mpv.override {
+        scripts = [ mpvScripts.youtube-upnext ];
+      })
+      zstd
+    ];
+
+    desktop = [
+      displaylink
+      whitesur-cursors
+      whitesur-icon-theme
+      whitesur-gtk-theme
+      gnomeExtensions.dock-from-dash
+      gnomeExtensions.blur-my-shell
+      gnomeExtensions.just-perfection
+      gnomeExtensions.logo-menu
+      gnomeExtensions.top-bar-organizer
+      gnome-pomodoro
+      yazi
+    ];
+
+    utilities = [
+      github-copilot-cli
+      harper
+      zoxide
+    ];
+  };
 }
