@@ -162,6 +162,7 @@
           # loaded on launch
           start = [
             Coqtail
+            copilot-vim
             nvim-lspconfig
             nvim-autopairs
             vimtex
